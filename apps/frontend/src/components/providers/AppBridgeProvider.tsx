@@ -10,7 +10,7 @@ export function AppBridgeProvider({ children }) {
     const shop = urlParams.get("shop");
     const host = urlParams.get("host") || window.__SHOPIFY_DEV_HOST;
 
-    const apiKey = process.env.SHOPIFY_API_KEY || window.SHOPIFY_API_KEY || "28324bb418aba52a1d93dfa1a43c5ab3";
+    const apiKey = process.env.SHOPIFY_API_KEY || window.SHOPIFY_API_KEY || "2e266ab1f1c1c07296d027e0c85e477e";
 
     // For development, if shop is missing, redirect to auth
     if (!shop && !host) {

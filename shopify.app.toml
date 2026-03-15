@@ -1,6 +1,6 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-client_id = "28324bb418aba52a1d93dfa1a43c5ab3"
+client_id = "2e266ab1f1c1c07296d027e0c85e477e"
 name = "Helixo Timer"
 application_url = "https://40a9-2401-4900-8fdf-504b-582f-9073-c568-713f.ngrok-free.app"
 embedded = true
