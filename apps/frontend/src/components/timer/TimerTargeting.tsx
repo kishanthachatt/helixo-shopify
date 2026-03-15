@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { FormLayout, Select, Button, ResourcePicker } from "@shopify/polaris";
+import { FormLayout, Select, Button } from "@shopify/polaris";
+import { ResourcePicker } from "@shopify/app-bridge-react";
 
 export default function TimerTargeting({ formData, onTargetingChange }) {
   const [resourcePickerOpen, setResourcePickerOpen] = useState(false);
