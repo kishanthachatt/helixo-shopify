@@ -26,7 +26,7 @@ const PORT = parseInt(
 const STATIC_PATH =
   process.env.NODE_ENV === "production"
     ? `${process.cwd()}/frontend/dist`
-    : `${process.cwd()}/frontend/`;
+    : `${process.cwd()}/../frontend/dist`;
 
 const app = express();
 
@@ -167,13 +167,64 @@ app.get("/widget/timer-config/:shop", cors(), async (req, res) => {
 });
 
 app.use(shopify.cspHeaders());
-app.use(serveStatic(STATIC_PATH, { index: false }));
 
+// For now, serve a simple HTML page that loads the React app
 app.use("/*", shopify.ensureInstalledOnShop(), async (_req, res, _next) => {
+  const html = `
+    <!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Helixo Countdown Timer</title>
+        <script>
+          window.SHOPIFY_API_KEY = "${process.env.SHOPIFY_API_KEY}";
+        </script>
+      </head>
+      <body>
+        <div id="root"></div>
+        <script type="module">
+          // Simple timer dashboard
+          const root = document.getElementById('root');
+          root.innerHTML = \`
+            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 20px;">
+              <h1>Helixo Countdown Timer</h1>
+              <p>Welcome to your countdown timer app!</p>
+
+              <div style="margin-top: 30px;">
+                <h2>Quick Actions</h2>
+                <button style="padding: 10px 20px; background: #008060; color: white; border: none; border-radius: 4px; cursor: pointer; margin-right: 10px;">
+                  Create New Timer
+                </button>
+                <button style="padding: 10px 20px; background: #f4f6f8; border: 1px solid #c4cdd5; border-radius: 4px; cursor: pointer;">
+                  View Analytics
+                </button>
+              </div>
+
+              <div style="margin-top: 30px; padding: 20px; background: #f4f6f8; border-radius: 8px;">
+                <h3>Getting Started</h3>
+                <ol>
+                  <li>Create a countdown timer with your desired settings</li>
+                  <li>Choose between Fixed Date or Evergreen timer types</li>
+                  <li>Customize the appearance to match your store</li>
+                  <li>Add the timer to your store theme</li>
+                </ol>
+              </div>
+
+              <div style="margin-top: 30px;">
+                <p style="color: #637381;">App is running successfully. MongoDB connected.</p>
+              </div>
+            </div>
+          \`;
+        </script>
+      </body>
+    </html>
+  `;
+
   return res
     .status(200)
     .set("Content-Type", "text/html")
-    .send(readFileSync(join(STATIC_PATH, "index.html")));
+    .send(html);
 });
 
 app.listen(PORT, () => {

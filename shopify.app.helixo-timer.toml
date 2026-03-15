@@ -2,12 +2,11 @@
 
 client_id = "2e266ab1f1c1c07296d027e0c85e477e"
 name = "Helixo-timer"
-application_url = "https://example.com"
+application_url = "https://40a9-2401-4900-8fdf-504b-582f-9073-c568-713f.ngrok-free.app"
 embedded = true
 
 [build]
 automatically_update_urls_on_dev = true
-include_config_on_deploy = true
 
 [webhooks]
 api_version = "2026-04"
@@ -17,4 +16,8 @@ api_version = "2026-04"
 scopes = "read_products,read_themes,write_products,write_themes"
 
 [auth]
-redirect_urls = [ "https://example.com/api/auth" ]
+redirect_urls = [
+  "https://40a9-2401-4900-8fdf-504b-582f-9073-c568-713f.ngrok-free.app/api/auth",
+  "https://40a9-2401-4900-8fdf-504b-582f-9073-c568-713f.ngrok-free.app/api/auth/callback",
+  "https://40a9-2401-4900-8fdf-504b-582f-9073-c568-713f.ngrok-free.app"
+]
