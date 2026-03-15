@@ -1,9 +1,10 @@
-const express = require('express');
+import express from 'express';
+import { getTimerForWidget, trackImpression } from '../../controllers/widget/widgetController.js';
+
 const router = express.Router();
-const widgetController = require('../../controllers/widget/widgetController');
 
 // Public widget endpoints (no auth required)
-router.get('/timer', widgetController.getTimerForWidget);
-router.post('/impression', widgetController.trackImpression);
+router.get('/timer', getTimerForWidget);
+router.post('/impression', trackImpression);
 
-module.exports = router;
+export default router;

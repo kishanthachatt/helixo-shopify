@@ -1,2 +1,5 @@
+type = "backend"
+port = 3000
+
 [commands]
 dev = "npm run dev"

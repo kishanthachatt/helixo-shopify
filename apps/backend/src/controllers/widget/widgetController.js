@@ -1,7 +1,7 @@
-const Timer = require('../../models/timer/timer.model');
+import Timer from '../../models/timer/timer.model.js';
 
 // Get timer configuration for widget display
-exports.getTimerForWidget = async (req, res) => {
+export const getTimerForWidget = async (req, res) => {
   try {
     const { timerId, productId, collectionId } = req.query;
 
@@ -54,7 +54,7 @@ exports.getTimerForWidget = async (req, res) => {
 };
 
 // Track timer impression
-exports.trackImpression = async (req, res) => {
+export const trackImpression = async (req, res) => {
   try {
     const { timerId } = req.body;
 

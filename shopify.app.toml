@@ -1,28 +1,33 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-name = "Countdown Timer App"
-client_id = "YOUR_CLIENT_ID_HERE"
-application_url = "https://localhost"
+client_id = "28324bb418aba52a1d93dfa1a43c5ab3"
+name = "Helixo Timer"
+application_url = "https://40a9-2401-4900-8fdf-504b-582f-9073-c568-713f.ngrok-free.app"
 embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+dev_store_url = "helixo-timer.myshopify.com"
+include_config_on_deploy = true
+
+[webhooks]
+api_version = "2026-01"
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
 scopes = "write_products,read_products,read_themes,write_themes"
+optional_scopes = [ ]
+use_legacy_install_flow = false
 
 [auth]
 redirect_urls = [
-  "https://localhost/auth/callback",
-  "https://localhost/auth/shopify/callback",
-  "https://localhost/api/auth/callback"
+  "https://40a9-2401-4900-8fdf-504b-582f-9073-c568-713f.ngrok-free.app",
+  "https://40a9-2401-4900-8fdf-504b-582f-9073-c568-713f.ngrok-free.app/api/auth",
+  "https://40a9-2401-4900-8fdf-504b-582f-9073-c568-713f.ngrok-free.app/api/auth/callback"
 ]
-
-[webhooks]
-api_version = "2024-01"
 
 [pos]
 embedded = false
 
-[build]
-automatically_update_urls_on_dev = true
-dev_store_url = "YOUR_DEV_STORE.myshopify.com"
-include_config_on_deploy = true
+[app_preferences]
+url = "https://40a9-2401-4900-8fdf-504b-582f-9073-c568-713f.ngrok-free.app"

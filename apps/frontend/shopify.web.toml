@@ -1,2 +1,5 @@
+type = "frontend"
+port = 5173
+
 [commands]
 dev = "npm run dev"
