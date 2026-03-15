@@ -1,0 +1,129 @@
+{% comment %} App Block Version of Helixo Timer {% endcomment %}
+{% assign timer_config = shop.metafields.helixo_timers[block.settings.timer_key] %}
+
+<div class="helixo-app-timer"
+     data-timer-type="{{ block.settings.timer_type }}"
+     data-timer-position="{{ block.settings.position }}">
+
+  {% if timer_config %}
+    <div
+      data-helixo-timer
+      data-timer-id="{{ timer_config.timer_id }}"
+      data-product-id="{{ product.id | default: '' }}"
+      data-collection-id="{{ collection.id | default: '' }}"
+      class="helixo-timer-wrapper"
+    >
+      <!-- Timer will be injected here -->
+    </div>
+  {% elsif block.settings.timer_id != blank %}
+    <div
+      data-helixo-timer
+      data-timer-id="{{ block.settings.timer_id }}"
+      data-product-id="{{ product.id | default: '' }}"
+      data-collection-id="{{ collection.id | default: '' }}"
+      class="helixo-timer-wrapper"
+    >
+      <!-- Timer will be injected here -->
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Helixo Timer App Block",
+  "target": "section",
+  "enabled_on": {
+    "templates": ["product", "collection", "index"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "timer_type",
+      "label": "Timer Selection Method",
+      "options": [
+        {
+          "value": "manual",
+          "label": "Manual (Enter ID)"
+        },
+        {
+          "value": "auto",
+          "label": "Automatic (Based on targeting)"
+        }
+      ],
+      "default": "manual"
+    },
+    {
+      "type": "text",
+      "id": "timer_id",
+      "label": "Timer ID",
+      "info": "Required if using manual selection"
+    },
+    {
+      "type": "text",
+      "id": "timer_key",
+      "label": "Metafield Key",
+      "info": "For automatic selection based on product/collection metafields",
+      "default": "active_timer"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position",
+      "options": [
+        {
+          "value": "above_add_to_cart",
+          "label": "Above Add to Cart"
+        },
+        {
+          "value": "below_price",
+          "label": "Below Price"
+        },
+        {
+          "value": "custom",
+          "label": "Custom Position"
+        }
+      ],
+      "default": "above_add_to_cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "Show on mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_desktop",
+      "label": "Show on desktop",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Timer App Block"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  .helixo-app-timer {
+    width: 100%;
+  }
+
+  {% unless block.settings.show_on_mobile %}
+    @media screen and (max-width: 749px) {
+      .helixo-app-timer {
+        display: none;
+      }
+    }
+  {% endunless %}
+
+  {% unless block.settings.show_on_desktop %}
+    @media screen and (min-width: 750px) {
+      .helixo-app-timer {
+        display: none;
+      }
+    }
+  {% endunless %}
+</style>

@@ -1,0 +1,13 @@
+name = "Helixo Timer"
+type = "theme"
+api_version = "2024-01"
+
+[capabilities]
+block_app_overlay = true
+
+[settings]
+[[settings.fields]]
+type = "text"
+id = "app_title"
+label = "App Title"
+default = "Countdown Timer"

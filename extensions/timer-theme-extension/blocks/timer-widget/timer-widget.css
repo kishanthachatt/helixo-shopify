@@ -1,0 +1,17 @@
+/* Default styles for timer block */
+.helixo-timer-container {
+  position: relative;
+  width: 100%;
+}
+
+/* Ensure timer integrates well with theme */
+.helixo-timer {
+  font-family: inherit;
+}
+
+/* Mobile responsiveness */
+@media screen and (max-width: 749px) {
+  .helixo-timer-container {
+    padding: 0 15px;
+  }
+}

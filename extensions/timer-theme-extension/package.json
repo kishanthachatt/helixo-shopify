@@ -1,0 +1,11 @@
+{
+  "name": "@helixo/theme-extension",
+  "version": "1.0.0",
+  "description": "Shopify theme extension for Helixo countdown timer",
+  "private": true,
+  "scripts": {
+    "dev": "shopify extension dev",
+    "build": "shopify extension build",
+    "push": "shopify extension push"
+  }
+}

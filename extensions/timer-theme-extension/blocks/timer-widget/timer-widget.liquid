@@ -1,0 +1,110 @@
+{% comment %} Helixo Countdown Timer Block {% endcomment %}
+<div
+  id="helixo-timer-{{ block.id }}"
+  class="helixo-timer-container"
+  data-helixo-timer
+  data-timer-id="{{ block.settings.timer_id }}"
+  data-product-id="{{ product.id | default: '' }}"
+  data-collection-id="{{ collection.id | default: '' }}"
+>
+  {% if block.settings.loading_text %}
+    <div class="helixo-timer-loading">{{ block.settings.loading_text }}</div>
+  {% endif %}
+</div>
+
+<script>
+  (function() {
+    // Only load widget script once
+    if (window.HelixoTimerLoaded) return;
+    window.HelixoTimerLoaded = true;
+
+    var script = document.createElement('script');
+    script.src = '{{ block.settings.widget_url | default: "/apps/helixo/widget/timer-widget.js" }}';
+    script.async = true;
+    script.onload = function() {
+      if (window.HelixoTimer && window.HelixoTimer.init) {
+        window.HelixoTimer.init();
+      }
+    };
+    document.head.appendChild(script);
+  })();
+</script>
+
+<style>
+  .helixo-timer-container {
+    margin: {{ block.settings.margin_top }}px 0 {{ block.settings.margin_bottom }}px;
+  }
+
+  .helixo-timer-loading {
+    padding: 12px;
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+  }
+
+  {% if block.settings.custom_css %}
+    {{ block.settings.custom_css }}
+  {% endif %}
+</style>
+
+{% schema %}
+{
+  "name": "Countdown Timer",
+  "target": "section",
+  "stylesheet": "timer-widget.css",
+  "javascript": "timer-widget.js",
+  "settings": [
+    {
+      "type": "text",
+      "id": "timer_id",
+      "label": "Timer ID",
+      "info": "Enter the Timer ID from your Helixo app dashboard"
+    },
+    {
+      "type": "text",
+      "id": "loading_text",
+      "label": "Loading Text",
+      "default": "Loading timer..."
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Top Margin",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Bottom Margin",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "text",
+      "id": "widget_url",
+      "label": "Widget Script URL",
+      "info": "Leave empty to use default",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "Custom CSS",
+      "info": "Add custom styles for the timer"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Countdown Timer",
+      "category": "Apps"
+    }
+  ]
+}
+{% endschema %}

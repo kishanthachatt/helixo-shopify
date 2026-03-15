@@ -1,0 +1,26 @@
+{
+  "timer": {
+    "title": "Countdown Timer",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "expired": "Timer has expired",
+    "loading": "Loading timer...",
+    "hurry": "Hurry! Limited time offer",
+    "sale_ends": "Sale ends in",
+    "offer_expires": "Offer expires in"
+  },
+  "settings": {
+    "timer_id": {
+      "label": "Timer ID",
+      "info": "Get this from your Helixo dashboard"
+    },
+    "position": {
+      "label": "Display Position",
+      "above": "Above Add to Cart",
+      "below": "Below Price",
+      "custom": "Custom"
+    }
+  }
+}
