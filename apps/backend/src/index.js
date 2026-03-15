@@ -14,6 +14,7 @@ import rateLimit from "express-rate-limit";
 // Import routes
 import timerRoutes from "./routes/timer/timer.routes.js";
 import analyticsRoutes from "./routes/analytics/analytics.routes.js";
+import widgetRoutes from "./routes/widget/widget.routes.js";
 
 dotenv.config();
 
@@ -106,6 +107,9 @@ app.use("/api/timers", timerRoutes);
 
 // Analytics routes
 app.use("/api/analytics", analyticsRoutes);
+
+// Public widget routes (no auth required)
+app.use("/api/widget", cors(), widgetRoutes);
 
 // Widget endpoint (public, no auth required)
 app.get("/widget/timer-config/:shop", cors(), async (req, res) => {

@@ -1,0 +1,132 @@
+/* Helixo Timer Widget Styles */
+.helixo-timer {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--timer-bg, #f3f4f6);
+  color: var(--timer-text, #1f2937);
+  padding: 12px 20px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Position variants */
+.helixo-timer--top {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.helixo-timer--bottom {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+.helixo-timer--inline {
+  display: inline-flex;
+  margin: 0 8px;
+}
+
+/* Countdown display */
+.helixo-timer__countdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.helixo-timer__units {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.helixo-timer__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 40px;
+}
+
+.helixo-timer__value {
+  font-size: 1.5em;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.helixo-timer__label {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
+.helixo-timer__prefix,
+.helixo-timer__suffix {
+  font-weight: 500;
+}
+
+/* Urgency state */
+.helixo-timer--urgent .helixo-timer__value {
+  color: var(--timer-urgency, #dc2626);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Expired state */
+.helixo-timer__expired {
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Font size variants */
+.helixo-timer--small {
+  font-size: 14px;
+  padding: 8px 16px;
+}
+
+.helixo-timer--small .helixo-timer__value {
+  font-size: 1.25em;
+}
+
+.helixo-timer--medium {
+  font-size: 16px;
+}
+
+.helixo-timer--large {
+  font-size: 18px;
+  padding: 16px 24px;
+}
+
+.helixo-timer--large .helixo-timer__value {
+  font-size: 1.75em;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  .helixo-timer {
+    padding: 10px 16px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .helixo-timer__units {
+    gap: 8px;
+  }
+
+  .helixo-timer__unit {
+    min-width: 32px;
+  }
+
+  .helixo-timer__value {
+    font-size: 1.25em;
+  }
+}
