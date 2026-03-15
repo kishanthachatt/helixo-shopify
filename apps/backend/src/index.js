@@ -102,6 +102,54 @@ app.use("/api/*", shopify.validateAuthenticatedSession());
 
 app.use(express.json());
 
+// GraphQL proxy endpoint
+app.get("/api/graphql", async (req, res) => {
+  try {
+    const session = res.locals.shopify.session;
+    const client = new shopify.api.clients.Graphql({ session });
+
+    const response = await client.query({
+      data: req.query.query || `{
+        shop {
+          name
+          email
+          myshopifyDomain
+        }
+      }`
+    });
+
+    res.status(200).json(response.body);
+  } catch (error) {
+    console.error("GraphQL error:", error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.post("/api/graphql", express.text({ type: 'application/json' }), async (req, res) => {
+  try {
+    const session = res.locals.shopify.session;
+    const client = new shopify.api.clients.Graphql({ session });
+
+    const response = await client.query({
+      data: req.body
+    });
+
+    res.status(200).json(response.body);
+  } catch (error) {
+    console.error("GraphQL error:", error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Simple test endpoint
+app.get("/api/test", (req, res) => {
+  res.json({
+    success: true,
+    message: "API is working",
+    shop: res.locals.shopify.session.shop
+  });
+});
+
 // Timer management routes
 app.use("/api/timers", timerRoutes);
 
