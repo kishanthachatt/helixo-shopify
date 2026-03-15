@@ -9,7 +9,7 @@ const initAppBridge = () => {
     window.__SHOPIFY_DEV_HOST;
 
   return createApp({
-    apiKey: process.env.SHOPIFY_API_KEY || window.SHOPIFY_API_KEY,
+    apiKey: import.meta.env.VITE_SHOPIFY_API_KEY || window.SHOPIFY_API_KEY || "2e266ab1f1c1c07296d027e0c85e477e",
     host: host,
   });
 };
