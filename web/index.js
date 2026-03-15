@@ -12,8 +12,8 @@ import cors from "cors";
 import rateLimit from "express-rate-limit";
 
 // Import routes
-import timerRoutes from "./routes/timer.routes.js";
-import analyticsRoutes from "./routes/analytics.routes.js";
+import timerRoutes from "./routes/timer/timer.routes.js";
+import analyticsRoutes from "./routes/analytics/analytics.routes.js";
 
 dotenv.config();
 
@@ -114,7 +114,7 @@ app.get("/widget/timer-config/:shop", cors(), async (req, res) => {
     const { productId, collectionId } = req.query;
 
     // Import Timer model
-    const Timer = (await import("./models/Timer.js")).default;
+    const Timer = (await import("./models/timer/timer.model.js")).default;
 
     // Find active timer for this shop
     const now = new Date();

@@ -15,7 +15,7 @@ const webhookHandlers = {
 
       // Clean up shop data from database
       try {
-        const Timer = (await import("./models/Timer.js")).default;
+        const Timer = (await import("./models/timer/timer.model.js")).default;
 
         // Delete all timers for this shop
         await Timer.deleteMany({ shopDomain: shop });
@@ -61,7 +61,7 @@ const webhookHandlers = {
       console.log(`Shop redact request from shop: ${shop}`);
 
       try {
-        const Timer = (await import("./models/Timer.js")).default;
+        const Timer = (await import("./models/timer/timer.model.js")).default;
 
         // Delete all timers for this shop
         await Timer.deleteMany({ shopDomain: shop });

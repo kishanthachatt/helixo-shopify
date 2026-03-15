@@ -1,6 +1,6 @@
 import express from "express";
-import Timer from "../models/Timer.js";
-import { validateTimerInput } from "../utils/validation.js";
+import Timer from "../../models/timer/timer.model.js";
+import { validateTimerInput } from "../../utils/validation.js";
 
 const router = express.Router();
 
