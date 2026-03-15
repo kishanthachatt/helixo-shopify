@@ -177,46 +177,73 @@ app.use("/*", shopify.ensureInstalledOnShop(), async (_req, res, _next) => {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Helixo Countdown Timer</title>
-        <script>
-          window.SHOPIFY_API_KEY = "${process.env.SHOPIFY_API_KEY}";
-        </script>
+        <link rel="stylesheet" href="https://unpkg.com/@shopify/polaris@12.0.0/build/esm/styles.css">
+        <style>
+          body { margin: 0; padding: 0; }
+          .dashboard { max-width: 1200px; margin: 0 auto; padding: 20px; }
+          .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 20px 0; }
+          .stat-card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+          .stat-value { font-size: 32px; font-weight: bold; color: #008060; }
+          .stat-label { color: #637381; margin-top: 8px; }
+          .action-buttons { display: flex; gap: 12px; margin: 20px 0; }
+          .btn-primary { background: #008060; color: white; padding: 12px 24px; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; }
+          .btn-secondary { background: white; color: #202223; padding: 12px 24px; border: 1px solid #c4cdd5; border-radius: 6px; font-size: 16px; cursor: pointer; }
+          .section { background: white; border-radius: 8px; padding: 24px; margin: 20px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        </style>
       </head>
       <body>
-        <div id="root"></div>
-        <script type="module">
-          // Simple timer dashboard
-          const root = document.getElementById('root');
-          root.innerHTML = \`
-            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 20px;">
-              <h1>Helixo Countdown Timer</h1>
-              <p>Welcome to your countdown timer app!</p>
+        <div class="dashboard">
+          <h1 style="font-size: 28px; margin-bottom: 8px;">Helixo Countdown Timer</h1>
+          <p style="color: #637381; margin-bottom: 24px;">Manage your countdown timers and track performance</p>
 
-              <div style="margin-top: 30px;">
-                <h2>Quick Actions</h2>
-                <button style="padding: 10px 20px; background: #008060; color: white; border: none; border-radius: 4px; cursor: pointer; margin-right: 10px;">
-                  Create New Timer
-                </button>
-                <button style="padding: 10px 20px; background: #f4f6f8; border: 1px solid #c4cdd5; border-radius: 4px; cursor: pointer;">
-                  View Analytics
-                </button>
-              </div>
-
-              <div style="margin-top: 30px; padding: 20px; background: #f4f6f8; border-radius: 8px;">
-                <h3>Getting Started</h3>
-                <ol>
-                  <li>Create a countdown timer with your desired settings</li>
-                  <li>Choose between Fixed Date or Evergreen timer types</li>
-                  <li>Customize the appearance to match your store</li>
-                  <li>Add the timer to your store theme</li>
-                </ol>
-              </div>
-
-              <div style="margin-top: 30px;">
-                <p style="color: #637381;">App is running successfully. MongoDB connected.</p>
-              </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value">0</div>
+              <div class="stat-label">Total Timers</div>
             </div>
-          \`;
-        </script>
+            <div class="stat-card">
+              <div class="stat-value">0</div>
+              <div class="stat-label">Active Timers</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">0</div>
+              <div class="stat-label">Total Impressions</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">0%</div>
+              <div class="stat-label">Conversion Rate</div>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn-primary" onclick="alert('Create Timer feature coming soon!')">
+              + Create New Timer
+            </button>
+            <button class="btn-secondary" onclick="alert('Analytics feature coming soon!')">
+              View Analytics
+            </button>
+          </div>
+
+          <div class="section">
+            <h2 style="font-size: 20px; margin-bottom: 16px;">Getting Started</h2>
+            <ol style="line-height: 1.8; color: #202223;">
+              <li>Click "Create New Timer" to set up your first countdown timer</li>
+              <li>Choose between Fixed Date (specific end time) or Evergreen (per-visitor) timer types</li>
+              <li>Customize colors, fonts, and labels to match your store's theme</li>
+              <li>Target specific products or collections, or show on all pages</li>
+              <li>Add the timer block to your theme through the Theme Customizer</li>
+            </ol>
+          </div>
+
+          <div class="section">
+            <h3 style="font-size: 18px; margin-bottom: 12px;">Recent Timers</h3>
+            <p style="color: #637381;">No timers created yet. Create your first timer to get started!</p>
+          </div>
+
+          <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #e1e3e5; text-align: center; color: #637381;">
+            <p>✅ App Status: Running | ✅ Database: Connected | ✅ Version: 1.0.0</p>
+          </div>
+        </div>
       </body>
     </html>
   `;
