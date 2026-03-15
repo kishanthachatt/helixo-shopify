@@ -1,0 +1,25 @@
+{
+  "name": "countdown-timer-app",
+  "version": "1.0.0",
+  "description": "Shopify Countdown Timer App with Analytics",
+  "main": "web/index.js",
+  "scripts": {
+    "dev": "shopify app dev",
+    "build": "shopify app build",
+    "deploy": "shopify app deploy",
+    "config:link": "shopify app config link",
+    "config:push": "shopify app config push",
+    "generate": "shopify app generate",
+    "info": "shopify app info",
+    "env:pull": "shopify app env pull",
+    "env:show": "shopify app env show"
+  },
+  "workspaces": [
+    "web",
+    "web/frontend",
+    "extensions/*"
+  ],
+  "dependencies": {},
+  "author": "",
+  "private": true
+}
