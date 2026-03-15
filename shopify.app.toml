@@ -25,3 +25,4 @@ embedded = false
 [build]
 automatically_update_urls_on_dev = true
 dev_store_url = "YOUR_DEV_STORE.myshopify.com"
+include_config_on_deploy = true
