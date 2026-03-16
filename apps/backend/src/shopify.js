@@ -9,16 +9,13 @@ import { dirname, join } from 'path';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-// Load env from root directory
 dotenv.config({ path: join(__dirname, '../../../.env') });
 
 const DB_PATH = process.env.MONGODB_URI || "mongodb://localhost:27017/countdown-timer-app";
 
-// The transactions with Shopify will always be marked as test transactions, unless NODE_ENV is production.
-// See the ensureBilling helper to learn more about billing in this template.
 const billingConfig = {
   "My Shopify One-Time Charge": {
-    // This is an example configuration that would do a one-time charge for $5 (only USD is currently supported)
+    
     amount: 5.0,
     currencyCode: "USD",
     interval: BillingInterval.OneTime,
@@ -29,7 +26,7 @@ const shopify = shopifyApp({
   api: {
     apiVersion: LATEST_API_VERSION,
     restResources,
-    billing: undefined, // or replace with billingConfig above to enable example billing
+    billing: undefined, 
   },
   auth: {
     path: "/api/auth",
@@ -38,7 +35,7 @@ const shopify = shopifyApp({
   webhooks: {
     path: "/api/webhooks",
   },
-  // This should be replaced with your preferred storage strategy
+  
   sessionStorage: new MongoDBSessionStorage(DB_PATH, "shopify_sessions"),
 });
 

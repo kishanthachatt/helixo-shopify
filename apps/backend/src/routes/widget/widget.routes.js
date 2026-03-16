@@ -3,7 +3,6 @@ import { getTimerForWidget, trackImpression } from '../../controllers/widget/wid
 
 const router = express.Router();
 
-// Public widget endpoints (no auth required)
 router.get('/timer', getTimerForWidget);
 router.post('/impression', trackImpression);
 

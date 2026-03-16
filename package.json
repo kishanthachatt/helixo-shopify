@@ -21,7 +21,8 @@
     "info": "shopify app info"
   },
   "devDependencies": {
-    "concurrently": "^8.2.0"
+    "concurrently": "^8.2.0",
+    "glob": "^13.0.6"
   },
   "engines": {
     "node": ">=18.0.0",

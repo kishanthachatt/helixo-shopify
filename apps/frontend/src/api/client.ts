@@ -2,19 +2,10 @@ import axios from "axios";
 import { getSessionToken } from "@shopify/app-bridge-utils";
 import { createApp } from "@shopify/app-bridge";
 
-// Initialize App Bridge
-const initAppBridge = () => {
-  const host =
-    new URLSearchParams(window.location.search).get("host") ||
-    window.__SHOPIFY_DEV_HOST;
+const app = createApp({
+  apiKey: import.meta.env.VITE_SHOPIFY_API_KEY || "2e266ab1f1c1c07296d027e0c85e477e",
+});
 
-  return createApp({
-    apiKey: import.meta.env.VITE_SHOPIFY_API_KEY || window.SHOPIFY_API_KEY || "2e266ab1f1c1c07296d027e0c85e477e",
-    host: host,
-  });
-};
-
-// Create axios instance
 const apiClient = axios.create({
   baseURL: "/api",
   headers: {
@@ -22,21 +13,30 @@ const apiClient = axios.create({
   },
 });
 
-// Add auth token to requests
 apiClient.interceptors.request.use(async (config) => {
-  const app = initAppBridge();
-  const token = await getSessionToken(app);
-  config.headers["Authorization"] = `Bearer ${token}`;
+  try {
+    const token = await getSessionToken(app);
+    if (token) {
+      config.headers["Authorization"] = `Bearer ${token}`;
+    }
+  } catch (error) {
+    console.log("No session token available, proceeding without auth");
+  }
   return config;
 });
 
-// Handle errors
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      // Redirect to auth if unauthorized
-      window.location.href = "/api/auth?shop=" + window.location.hostname;
+      console.error("Authentication error - please ensure you're accessing the app through Shopify Admin");
+      
+      const shop = new URLSearchParams(window.location.search).get("shop");
+      if (shop) {
+        window.location.href = `/api/auth?shop=${shop}`;
+      }
+    } else {
+      console.error("API Error:", error.response?.data || error.message);
     }
     return Promise.reject(error);
   }

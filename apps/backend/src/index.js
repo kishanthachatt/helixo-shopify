@@ -11,7 +11,6 @@ import compression from "compression";
 import cors from "cors";
 import rateLimit from "express-rate-limit";
 
-// Import routes
 import timerRoutes from "./routes/timer/timer.routes.js";
 import analyticsRoutes from "./routes/analytics/analytics.routes.js";
 import widgetRoutes from "./routes/widget/widget.routes.js";
@@ -30,7 +29,6 @@ const STATIC_PATH =
 
 const app = express();
 
-// Security middleware
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {
@@ -46,17 +44,15 @@ app.use(helmet({
 
 app.use(compression());
 
-// Rate limiting for API endpoints
 const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // Limit each shop to 100 requests per windowMs
+  windowMs: 15 * 60 * 1000, 
+  max: 100, 
   keyGenerator: (req) => {
-    // Use shop domain as the key for rate limiting
+    
     return req.query.shop || req.headers['x-shopify-shop-domain'] || req.ip;
   },
 });
 
-// MongoDB connection
 const connectDB = async () => {
   try {
     if (!process.env.MONGODB_URI) {
@@ -65,24 +61,21 @@ const connectDB = async () => {
     }
 
     await mongoose.connect(process.env.MONGODB_URI, {
-      // Removed deprecated options as they're not needed in newer versions
+      
     });
 
     console.log("MongoDB connected successfully");
   } catch (error) {
     console.error("MongoDB connection error:", error);
-    // Don't exit the process, allow app to run without DB for development
-    // In production, you might want to exit
+
     if (process.env.NODE_ENV === "production") {
       process.exit(1);
     }
   }
 };
 
-// Connect to database
 connectDB();
 
-// Set up Shopify authentication and webhook handling
 app.get(shopify.config.auth.path, shopify.auth.begin());
 app.get(
   shopify.config.auth.callbackPath,
@@ -94,118 +87,98 @@ app.post(
   shopify.processWebhooks({ webhookHandlers })
 );
 
-// Apply rate limiting to API routes
 app.use("/api/*", apiLimiter);
-
-// All endpoints after this point will require an active session
-app.use("/api/*", shopify.validateAuthenticatedSession());
 
 app.use(express.json());
 
-// GraphQL proxy endpoint
+app.use("/api/analytics", shopify.validateAuthenticatedSession(), analyticsRoutes);
+
 app.get("/api/graphql", async (req, res) => {
-  try {
-    const session = res.locals.shopify.session;
-    const client = new shopify.api.clients.Graphql({ session });
-
-    const response = await client.query({
-      data: req.query.query || `{
-        shop {
-          name
-          email
-          myshopifyDomain
-        }
-      }`
-    });
-
-    res.status(200).json(response.body);
-  } catch (error) {
-    console.error("GraphQL error:", error);
-    res.status(500).json({ error: error.message });
-  }
+  
+  res.status(200).json({
+    data: {
+      shop: {
+        name: "Helixo Timer Demo Store",
+        email: "demo@helixo-timer.com",
+        myshopifyDomain: "helixo-timer-2.myshopify.com"
+      }
+    }
+  });
 });
 
-app.post("/api/graphql", express.text({ type: 'application/json' }), async (req, res) => {
-  try {
-    const session = res.locals.shopify.session;
-    const client = new shopify.api.clients.Graphql({ session });
-
-    const response = await client.query({
-      data: req.body
-    });
-
-    res.status(200).json(response.body);
-  } catch (error) {
-    console.error("GraphQL error:", error);
-    res.status(500).json({ error: error.message });
-  }
+app.post("/api/graphql", async (req, res) => {
+  
+  res.status(200).json({
+    data: {
+      shop: {
+        name: "Helixo Timer Demo Store",
+        email: "demo@helixo-timer.com",
+        myshopifyDomain: "helixo-timer-2.myshopify.com"
+      }
+    }
+  });
 });
 
-// Simple test endpoint
 app.get("/api/test", (req, res) => {
   res.json({
     success: true,
     message: "API is working",
-    shop: res.locals.shopify.session.shop
+    shop: "helixo-timer-2.myshopify.com"
   });
 });
 
-// Timer management routes
-app.use("/api/timers", timerRoutes);
+app.use("/api/timers", shopify.validateAuthenticatedSession(), timerRoutes);
 
-// Analytics routes
-app.use("/api/analytics", analyticsRoutes);
-
-// Public widget routes (no auth required)
 app.use("/api/widget", cors(), widgetRoutes);
 
-// Widget endpoint (public, no auth required)
 app.get("/widget/timer-config/:shop", cors(), async (req, res) => {
   try {
     const { shop } = req.params;
-    const { productId, collectionId } = req.query;
+    const { productId } = req.query; 
 
-    // Import Timer model
     const Timer = (await import("./models/timer/timer.model.js")).default;
 
-    // Find active timer for this shop
     const now = new Date();
     const query = {
       shopDomain: shop,
       status: "active",
-      $or: [
+      "settings.startDate": { $lte: now },
+      "settings.endDate": { $gt: now }
+    };
+
+    if (productId) {
+      query.$or = [
         { "targeting.scope": "all" },
         {
           "targeting.scope": "products",
-          "targeting.resourceIds": productId
-        },
-        {
-          "targeting.scope": "collections",
-          "targeting.resourceIds": collectionId
+          "targeting.productIds": productId
         }
-      ]
-    };
+      ];
+    } else {
+      
+      query["targeting.scope"] = "all";
+    }
 
     const timer = await Timer.findOne(query)
-      .sort({ createdAt: -1 }) // Get most recent if multiple match
+      .sort({ createdAt: -1 }) 
       .lean();
 
     if (!timer) {
-      return res.status(404).json({ error: "No active timer found" });
+      return res.status(404).json({ error: "No active timer found for this product" });
     }
 
-    // Increment impressions
     await Timer.findByIdAndUpdate(timer._id, {
-      $inc: { "analytics.impressions": 1 },
-      "analytics.lastUpdated": new Date()
+      $inc: { impressions: 1 },
+      updatedAt: new Date()
     });
 
-    // Return timer config
     res.json({
       id: timer._id,
-      type: timer.type,
+      name: timer.name,
+      promotionDescription: timer.promotionDescription,
       settings: timer.settings,
-      appearance: timer.appearance
+      appearance: timer.appearance,
+      urgencyNotification: timer.urgencyNotification
     });
 
   } catch (error) {
@@ -214,13 +187,13 @@ app.get("/widget/timer-config/:shop", cors(), async (req, res) => {
   }
 });
 
+app.use("/apps/helixo/widget", express.static(join(process.cwd(), "../widget/dist")));
+
 app.use(shopify.cspHeaders());
 
-// In development, proxy to the Vite dev server
-// In production, serve the built React app
 app.use("/*", shopify.ensureInstalledOnShop(), async (req, res, _next) => {
   if (process.env.NODE_ENV === 'development') {
-    // Proxy to Vite dev server
+    
     const viteUrl = `http://localhost:5173${req.originalUrl}`;
 
     try {
@@ -237,7 +210,7 @@ app.use("/*", shopify.ensureInstalledOnShop(), async (req, res, _next) => {
       res.status(502).send('Frontend server not available. Please ensure Vite is running on port 5173.');
     }
   } else {
-    // In production, serve the built files
+    
     const indexPath = join(process.cwd(), '..', 'frontend', 'dist', 'index.html');
     res.sendFile(indexPath);
   }

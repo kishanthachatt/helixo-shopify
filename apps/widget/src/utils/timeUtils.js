@@ -4,10 +4,10 @@ export function calculateTimeLeft(timer) {
   let targetTime;
 
   if (timer.type === 'fixed') {
-    // Fixed timer: use end date
+    
     targetTime = new Date(timer.settings.endDate).getTime();
   } else {
-    // Evergreen timer: calculate based on duration
+    
     const startTime = timer.settings.startDate
       ? new Date(timer.settings.startDate).getTime()
       : Date.now();

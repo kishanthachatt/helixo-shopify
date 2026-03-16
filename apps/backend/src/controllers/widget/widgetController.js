@@ -1,9 +1,8 @@
 import Timer from '../../models/timer/timer.model.js';
 
-// Get timer configuration for widget display
 export const getTimerForWidget = async (req, res) => {
   try {
-    const { timerId, productId, collectionId } = req.query;
+    const { timerId, productId } = req.query;
 
     if (!timerId) {
       return res.status(400).json({
@@ -21,23 +20,23 @@ export const getTimerForWidget = async (req, res) => {
       });
     }
 
-    // Check if timer should be displayed based on targeting
-    const shouldDisplay = checkTargeting(timer, productId, collectionId);
+    const shouldDisplay = checkTargeting(timer, productId);
 
     if (!shouldDisplay) {
       return res.status(200).json({
         success: false,
-        message: 'Timer not applicable for this context'
+        message: 'Timer not applicable for this product'
       });
     }
 
-    // Return sanitized timer data for widget
     const widgetData = {
       _id: timer._id,
-      type: timer.type,
+      name: timer.name,
+      promotionDescription: timer.promotionDescription,
       status: timer.status,
       settings: timer.settings,
-      appearance: timer.appearance
+      appearance: timer.appearance,
+      urgencyNotification: timer.urgencyNotification
     };
 
     res.json({
@@ -53,7 +52,6 @@ export const getTimerForWidget = async (req, res) => {
   }
 };
 
-// Track timer impression
 export const trackImpression = async (req, res) => {
   try {
     const { timerId } = req.body;
@@ -65,12 +63,11 @@ export const trackImpression = async (req, res) => {
       });
     }
 
-    // Update impression count
     await Timer.findByIdAndUpdate(
       timerId,
       {
-        $inc: { 'analytics.impressions': 1 },
-        'analytics.lastUpdated': new Date()
+        $inc: { impressions: 1 },
+        updatedAt: new Date()
       },
       { new: true }
     );
@@ -88,23 +85,15 @@ export const trackImpression = async (req, res) => {
   }
 };
 
-// Helper function to check if timer should be displayed
-function checkTargeting(timer, productId, collectionId) {
+function checkTargeting(timer, productId) {
   const { targeting } = timer;
 
-  // If targeting all products, always show
-  if (targeting.scope === 'all') {
+  if (!targeting || targeting.scope === 'all') {
     return true;
   }
 
-  // Check product-specific targeting
   if (targeting.scope === 'products' && productId) {
-    return targeting.resourceIds.includes(productId);
-  }
-
-  // Check collection-specific targeting
-  if (targeting.scope === 'collections' && collectionId) {
-    return targeting.resourceIds.includes(collectionId);
+    return targeting.productIds && targeting.productIds.includes(productId);
   }
 
   return false;

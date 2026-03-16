@@ -28,7 +28,7 @@ describe('Timer Utils', () => {
     });
 
     it('shows seconds when less than a minute remaining', () => {
-      const endDate = new Date(Date.now() + 30000); // 30 seconds
+      const endDate = new Date(Date.now() + 30000); 
       const result = formatTimeRemaining(endDate);
 
       expect(result).toContain('30 seconds');
@@ -50,7 +50,7 @@ describe('Timer Utils', () => {
 
     it('calculates end time for evergreen timer', () => {
       const startDate = new Date();
-      const duration = 3600; // 1 hour in seconds
+      const duration = 3600; 
 
       const timer = {
         type: 'evergreen',
@@ -67,7 +67,7 @@ describe('Timer Utils', () => {
     });
 
     it('uses current time if evergreen timer has no start date', () => {
-      const duration = 7200; // 2 hours
+      const duration = 7200; 
 
       const timer = {
         type: 'evergreen',
@@ -80,7 +80,6 @@ describe('Timer Utils', () => {
       const result = calculateEndTime(timer);
       const after = Date.now();
 
-      // Should be approximately current time + duration
       expect(result.getTime()).toBeGreaterThanOrEqual(before + duration * 1000);
       expect(result.getTime()).toBeLessThanOrEqual(after + duration * 1000);
     });
@@ -92,7 +91,7 @@ describe('Timer Utils', () => {
         status: 'active',
         type: 'fixed',
         settings: {
-          endDate: new Date(Date.now() + 86400000), // tomorrow
+          endDate: new Date(Date.now() + 86400000), 
         },
       };
 
@@ -104,7 +103,7 @@ describe('Timer Utils', () => {
         status: 'active',
         type: 'fixed',
         settings: {
-          endDate: new Date(Date.now() - 1000), // past
+          endDate: new Date(Date.now() - 1000), 
         },
       };
 
@@ -116,8 +115,8 @@ describe('Timer Utils', () => {
         status: 'active',
         type: 'fixed',
         settings: {
-          startDate: new Date(Date.now() + 86400000), // tomorrow
-          endDate: new Date(Date.now() + 2 * 86400000), // day after
+          startDate: new Date(Date.now() + 86400000), 
+          endDate: new Date(Date.now() + 2 * 86400000), 
         },
       };
 

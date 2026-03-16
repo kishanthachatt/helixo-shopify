@@ -14,19 +14,17 @@ import TopPerformersTable from "../../components/analytics/TopPerformersTable";
 import TimerDeepDive from "../../components/analytics/TimerDeepDive";
 
 export default function Analytics() {
-  // Fetch all timers for the dropdown
+  
   const { data: timersData } = useQuery({
     queryKey: ["timers"],
     queryFn: timerApi.getAll,
   });
 
-  // Fetch analytics overview
   const { data: overviewData, isLoading: loadingOverview, error } = useQuery({
     queryKey: ["analytics-overview"],
     queryFn: analyticsApi.getOverview,
   });
 
-  // Fetch top performers
   const { data: topPerformers, isLoading: loadingTopPerformers } = useQuery({
     queryKey: ["top-performers"],
     queryFn: () => analyticsApi.getTopPerformers(5),

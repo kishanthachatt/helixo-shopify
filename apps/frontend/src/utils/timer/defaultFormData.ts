@@ -7,8 +7,8 @@ export const getDefaultFormData = () => ({
   },
   settings: {
     startDate: new Date(),
-    endDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days from now
-    duration: 3600, // 1 hour default for evergreen
+    endDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), 
+    duration: 3600, 
     resetOnExpiry: true,
   },
   appearance: {
@@ -33,7 +33,6 @@ export const getDefaultFormData = () => ({
 export const validateTimerForm = (formData) => {
   const errors = {};
 
-  // Basic validation
   if (!formData.name.trim()) {
     errors.name = "Timer name is required";
   }

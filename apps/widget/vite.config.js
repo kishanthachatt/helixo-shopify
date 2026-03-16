@@ -1,12 +1,14 @@
 import { defineConfig } from 'vite';
-import preact from '@preact/preset-vite';
 
 export default defineConfig({
-  plugins: [preact()],
+  esbuild: {
+    jsxFactory: 'h',
+    jsxFragment: 'Fragment'
+  },
   build: {
     lib: {
       entry: './src/index.jsx',
-      name: 'TimerWidget',
+      name: 'HelixoTimer',
       fileName: 'timer-widget',
       formats: ['iife']
     },
@@ -17,6 +19,13 @@ export default defineConfig({
       }
     },
     minify: true,
-    cssCodeSplit: false
+    cssCodeSplit: false,
+    outDir: 'dist'
+  },
+  resolve: {
+    alias: {
+      'react': 'preact/compat',
+      'react-dom': 'preact/compat'
+    }
   }
 });

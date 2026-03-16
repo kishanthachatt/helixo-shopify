@@ -12,7 +12,6 @@ export function AppBridgeProvider({ children }) {
 
     const apiKey = import.meta.env.VITE_SHOPIFY_API_KEY || window.SHOPIFY_API_KEY || "2e266ab1f1c1c07296d027e0c85e477e";
 
-    // For development, if shop is missing, redirect to auth
     if (!shop && !host) {
       const defaultShop = "helixo-timer-2.myshopify.com";
       window.location.href = `${import.meta.env.VITE_HOST || ''}/api/auth?shop=${defaultShop}`;

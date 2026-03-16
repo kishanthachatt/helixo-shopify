@@ -2,17 +2,15 @@ const { describe, it, expect, beforeEach, jest } = require('@jest/globals');
 const timerController = require('../../src/controllers/timer/timerController');
 const Timer = require('../../src/models/timer/timer.model');
 
-// Mock the Timer model
 jest.mock('../../src/models/timer/timer.model');
 
 describe('Timer Controller', () => {
   let req, res;
 
   beforeEach(() => {
-    // Reset mocks
+    
     jest.clearAllMocks();
 
-    // Setup request and response objects
     req = {
       body: {},
       params: {},
@@ -79,7 +77,7 @@ describe('Timer Controller', () => {
     });
 
     it('should handle validation errors', async () => {
-      req.body = { name: '' }; // Invalid data
+      req.body = { name: '' }; 
 
       const error = new Error('Validation failed');
       Timer.prototype.save = jest.fn().mockRejectedValue(error);

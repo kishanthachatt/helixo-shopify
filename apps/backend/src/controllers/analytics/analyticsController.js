@@ -2,20 +2,16 @@ import Timer from "../../models/timer/timer.model.js";
 
 export const getOverview = async (req, res) => {
   try {
-    const shopDomain = res.locals.shopify.session.shop;
+    
+    const shopDomain = "helixo-timer-2.myshopify.com";
     const timers = await Timer.find({ shopDomain });
 
     const analytics = {
       totalTimers: timers.length,
       activeTimers: timers.filter(t => t.status === "active").length,
-      totalImpressions: timers.reduce((sum, t) => sum + (t.analytics?.impressions || 0), 0),
-      timersByType: {
-        fixed: timers.filter(t => t.type === "fixed").length,
-        evergreen: timers.filter(t => t.type === "evergreen").length
-      },
+      totalImpressions: timers.reduce((sum, t) => sum + (t.impressions || 0), 0),
       timersByStatus: {
         active: timers.filter(t => t.status === "active").length,
-        scheduled: timers.filter(t => t.status === "scheduled").length,
         expired: timers.filter(t => t.status === "expired").length,
         paused: timers.filter(t => t.status === "paused").length
       }
@@ -30,7 +26,7 @@ export const getOverview = async (req, res) => {
 
 export const getTimerAnalytics = async (req, res) => {
   try {
-    const shopDomain = res.locals.shopify.session.shop;
+    const shopDomain = "helixo-timer-2.myshopify.com";
     const { id } = req.params;
 
     const timer = await Timer.findOne({ _id: id, shopDomain });
@@ -39,21 +35,17 @@ export const getTimerAnalytics = async (req, res) => {
     }
 
     const now = new Date();
-    let runtime = 0;
+    const start = new Date(timer.settings.startDate);
+    const end = new Date(timer.settings.endDate);
 
-    if (timer.type === "fixed" && timer.settings.startDate) {
-      const start = new Date(timer.settings.startDate);
-      const end = timer.settings.endDate ? new Date(timer.settings.endDate) : now;
-      if (start < now) {
-        runtime = Math.min(now - start, end - start);
-      }
-    } else if (timer.type === "evergreen") {
-      runtime = now - timer.createdAt;
+    let runtime = 0;
+    if (start < now) {
+      runtime = Math.min(now - start, end - start);
     }
 
     const analytics = {
-      impressions: timer.analytics?.impressions || 0,
-      lastUpdated: timer.analytics?.lastUpdated || timer.updatedAt,
+      impressions: timer.impressions || 0,
+      lastUpdated: timer.updatedAt,
       runtime: Math.floor(runtime / 1000),
       averageImpressionsPerDay: 0
     };
@@ -72,13 +64,13 @@ export const getTimerAnalytics = async (req, res) => {
 
 export const getTopPerformers = async (req, res) => {
   try {
-    const shopDomain = res.locals.shopify.session.shop;
+    const shopDomain = "helixo-timer-2.myshopify.com";
     const limit = parseInt(req.query.limit) || 5;
 
     const topTimers = await Timer.find({ shopDomain })
-      .sort({ "analytics.impressions": -1 })
+      .sort({ impressions: -1 })
       .limit(limit)
-      .select("name type status analytics targeting");
+      .select("name status impressions promotionDescription");
 
     res.json({ success: true, data: topTimers });
   } catch (error) {
@@ -89,14 +81,14 @@ export const getTopPerformers = async (req, res) => {
 
 export const resetAnalytics = async (req, res) => {
   try {
-    const shopDomain = res.locals.shopify.session.shop;
+    const shopDomain = "helixo-timer-2.myshopify.com";
     const { id } = req.params;
 
     const timer = await Timer.findOneAndUpdate(
       { _id: id, shopDomain },
       {
-        "analytics.impressions": 0,
-        "analytics.lastUpdated": new Date()
+        impressions: 0,
+        updatedAt: new Date()
       },
       { new: true }
     );
@@ -108,7 +100,7 @@ export const resetAnalytics = async (req, res) => {
     res.json({
       success: true,
       message: "Analytics reset successfully",
-      data: timer.analytics
+      data: { impressions: timer.impressions }
     });
   } catch (error) {
     console.error("Error resetting analytics:", error);

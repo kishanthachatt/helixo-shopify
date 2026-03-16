@@ -14,7 +14,6 @@ export const validateTimer = (req, res, next) => {
 export const validateTimerUpdate = (req, res, next) => {
   const updates = req.body;
 
-  // Only validate if specific fields are being updated
   if (updates.settings || updates.type || updates.targeting) {
     const validation = validateTimerInput(updates);
     if (!validation.valid) {

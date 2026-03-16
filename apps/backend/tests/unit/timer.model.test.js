@@ -32,7 +32,7 @@ describe('Timer Model', () => {
       },
       settings: {
         startDate: new Date(),
-        endDate: new Date(Date.now() + 86400000) // tomorrow
+        endDate: new Date(Date.now() + 86400000) 
       },
       appearance: {
         position: 'top',
@@ -71,7 +71,7 @@ describe('Timer Model', () => {
         resourceIds: ['prod_123', 'prod_456']
       },
       settings: {
-        duration: 3600, // 1 hour in seconds
+        duration: 3600, 
         resetOnExpiry: true
       },
       appearance: {

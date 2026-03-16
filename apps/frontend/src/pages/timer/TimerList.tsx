@@ -14,11 +14,13 @@ import { PlusIcon } from "@shopify/polaris-icons";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { timerApi } from "../../api/timer/timer.api";
 import TimerTable from "../../components/timer/TimerTable";
+import TimerForm from "./TimerForm";
 
 export default function TimerList() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [deleteModal, setDeleteModal] = useState({ open: false, id: null, name: "" });
+  const [createModalOpen, setCreateModalOpen] = useState(false);
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["timers"],
@@ -77,7 +79,7 @@ export default function TimerList() {
       primaryAction={{
         content: "Create Timer",
         icon: PlusIcon,
-        onAction: () => navigate("/timers/new"),
+        onAction: () => setCreateModalOpen(true),
       }}
     >
       <Layout>
@@ -102,7 +104,7 @@ export default function TimerList() {
                 heading="Create your first countdown timer"
                 action={{
                   content: "Create Timer",
-                  onAction: () => navigate("/timers/new"),
+                  onAction: () => setCreateModalOpen(true),
                 }}
                 image="https://cdn.shopify.com/s/files/1/0262/4071/2726/files/emptystate-files.png"
               >
@@ -150,6 +152,11 @@ export default function TimerList() {
           </TextContainer>
         </Modal.Section>
       </Modal>
+
+      <TimerForm
+        open={createModalOpen}
+        onClose={() => setCreateModalOpen(false)}
+      />
     </Page>
   );
 }

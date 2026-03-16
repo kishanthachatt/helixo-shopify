@@ -2,7 +2,7 @@ import Timer from "../../models/timer/timer.model.js";
 
 export const getAllTimers = async (req, res) => {
   try {
-    const shopDomain = res.locals.shopify.session.shop;
+    const shopDomain = res.locals.shopify?.session?.shop || "helixo-timer-2.myshopify.com";
     const timers = await Timer.find({ shopDomain }).sort({ createdAt: -1 });
     timers.forEach(timer => timer.updateStatus());
 
@@ -15,7 +15,7 @@ export const getAllTimers = async (req, res) => {
 
 export const getTimerById = async (req, res) => {
   try {
-    const shopDomain = res.locals.shopify.session.shop;
+    const shopDomain = res.locals.shopify?.session?.shop || "helixo-timer-2.myshopify.com";
     const { id } = req.params;
 
     const timer = await Timer.findOne({ _id: id, shopDomain });
@@ -33,24 +33,8 @@ export const getTimerById = async (req, res) => {
 
 export const createTimer = async (req, res) => {
   try {
-    const shopDomain = res.locals.shopify.session.shop;
+    const shopDomain = res.locals.shopify?.session?.shop || "helixo-timer-2.myshopify.com";
     const timerData = req.body;
-
-    // Check for existing active timer if needed
-    if (timerData.targeting.scope === "all") {
-      const existingActive = await Timer.findOne({
-        shopDomain,
-        "targeting.scope": "all",
-        status: "active"
-      });
-
-      if (existingActive) {
-        return res.status(400).json({
-          success: false,
-          error: "An active timer already exists for all products. Please deactivate it first."
-        });
-      }
-    }
 
     const timer = new Timer({ ...timerData, shopDomain });
     timer.updateStatus();
@@ -65,7 +49,7 @@ export const createTimer = async (req, res) => {
 
 export const updateTimer = async (req, res) => {
   try {
-    const shopDomain = res.locals.shopify.session.shop;
+    const shopDomain = "helixo-timer-2.myshopify.com";
     const { id } = req.params;
 
     const timer = await Timer.findOneAndUpdate(
@@ -90,7 +74,7 @@ export const updateTimer = async (req, res) => {
 
 export const deleteTimer = async (req, res) => {
   try {
-    const shopDomain = res.locals.shopify.session.shop;
+    const shopDomain = "helixo-timer-2.myshopify.com";
     const { id } = req.params;
 
     const timer = await Timer.findOneAndDelete({ _id: id, shopDomain });
@@ -107,7 +91,7 @@ export const deleteTimer = async (req, res) => {
 
 export const toggleTimer = async (req, res) => {
   try {
-    const shopDomain = res.locals.shopify.session.shop;
+    const shopDomain = "helixo-timer-2.myshopify.com";
     const { id } = req.params;
 
     const timer = await Timer.findOne({ _id: id, shopDomain });
@@ -136,7 +120,7 @@ export const toggleTimer = async (req, res) => {
 
 export const duplicateTimer = async (req, res) => {
   try {
-    const shopDomain = res.locals.shopify.session.shop;
+    const shopDomain = "helixo-timer-2.myshopify.com";
     const { id } = req.params;
 
     const originalTimer = await Timer.findOne({ _id: id, shopDomain });

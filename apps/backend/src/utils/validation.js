@@ -1,23 +1,16 @@
-/**
- * Validation utilities for timer input
- */
-
 export const validateTimerInput = (data) => {
   const errors = [];
 
-  // Validate timer name
   if (!data.name || data.name.trim().length === 0) {
     errors.push("Timer name is required");
   } else if (data.name.length > 100) {
     errors.push("Timer name must be less than 100 characters");
   }
 
-  // Validate timer type
   if (!data.type || !["fixed", "evergreen"].includes(data.type)) {
     errors.push("Timer type must be either 'fixed' or 'evergreen'");
   }
 
-  // Validate settings based on type
   if (data.type === "fixed") {
     if (!data.settings?.startDate) {
       errors.push("Start date is required for fixed timers");
@@ -51,7 +44,6 @@ export const validateTimerInput = (data) => {
     }
   }
 
-  // Validate targeting
   if (data.targeting) {
     if (!["all", "products", "collections"].includes(data.targeting.scope)) {
       errors.push("Invalid targeting scope");
@@ -62,9 +54,8 @@ export const validateTimerInput = (data) => {
     }
   }
 
-  // Validate appearance settings
   if (data.appearance) {
-    // Validate colors
+    
     const colorRegex = /^#[0-9A-F]{6}$/i;
 
     if (data.appearance.backgroundColor && !colorRegex.test(data.appearance.backgroundColor)) {
@@ -79,17 +70,14 @@ export const validateTimerInput = (data) => {
       errors.push("Invalid urgency color format. Use hex format like #FF0000");
     }
 
-    // Validate position
     if (data.appearance.position && !["top", "bottom", "inline"].includes(data.appearance.position)) {
       errors.push("Invalid position. Must be 'top', 'bottom', or 'inline'");
     }
 
-    // Validate font size
     if (data.appearance.fontSize && !["small", "medium", "large"].includes(data.appearance.fontSize)) {
       errors.push("Invalid font size. Must be 'small', 'medium', or 'large'");
     }
 
-    // Validate urgency threshold
     if (data.appearance.urgencyThreshold !== undefined) {
       if (typeof data.appearance.urgencyThreshold !== "number" || data.appearance.urgencyThreshold < 0) {
         errors.push("Urgency threshold must be a positive number");
@@ -103,9 +91,6 @@ export const validateTimerInput = (data) => {
   };
 };
 
-/**
- * Sanitize user input to prevent XSS
- */
 export const sanitizeInput = (str) => {
   if (typeof str !== "string") return str;
 
@@ -114,23 +99,17 @@ export const sanitizeInput = (str) => {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#x27;")
-    .replace(/\//g, "&#x2F;");
+    .replace(/\
 };
 
-/**
- * Validate Shopify resource ID format
- */
 export const validateShopifyResourceId = (id) => {
-  // Shopify IDs are typically in the format: gid://shopify/Product/1234567890
+  
   const gidRegex = /^gid:\/\/shopify\/(Product|Collection)\/\d+$/;
   const numericRegex = /^\d+$/;
 
   return gidRegex.test(id) || numericRegex.test(id);
 };
 
-/**
- * Validate shop domain format
- */
 export const validateShopDomain = (domain) => {
   const regex = /^[a-zA-Z0-9][a-zA-Z0-9-]*\.myshopify\.com$/;
   return regex.test(domain);

@@ -19,13 +19,10 @@ module.exports = {
     }],
   },
   collectCoverageFrom: [
-    'src/**/*.{ts,tsx}',
+    'src*.{ts,tsx}',
     '!src/index.tsx',
-    '!src/**/*.d.ts',
-    '!src/tests/**',
-  ],
-  testMatch: [
-    '<rootDir>/src/**/*.test.{ts,tsx}',
-    '<rootDir>/src/tests/**/*.test.{ts,tsx}',
+    '!src*.d.ts',
+    '!src/tests*.test.{ts,tsx}',
+    '<rootDir>/src/tests*.test.{ts,tsx}',
   ],
 };

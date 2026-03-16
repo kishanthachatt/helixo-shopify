@@ -1,153 +1,83 @@
 import mongoose from "mongoose";
 
 const timerSchema = new mongoose.Schema({
-  // Shop identification
+  
   shopDomain: {
     type: String,
     required: true,
-    index: true
+    index: true,
+    default: "helixo-timer-2.myshopify.com"
   },
 
-  // Timer name for merchant reference
   name: {
     type: String,
     required: true,
     trim: true
   },
 
-  // Timer status
-  status: {
+  promotionDescription: {
     type: String,
-    enum: ["active", "scheduled", "expired", "paused"],
-    default: "scheduled",
-    index: true
+    trim: true,
+    default: ""
   },
 
-  // Timer type
-  type: {
-    type: String,
-    enum: ["fixed", "evergreen"],
-    required: true
-  },
-
-  // Targeting configuration
-  targeting: {
-    scope: {
-      type: String,
-      enum: ["all", "products", "collections"],
-      default: "all"
-    },
-    resourceIds: [{
-      type: String // Store Shopify product/collection IDs
-    }]
-  },
-
-  // Timer settings
   settings: {
-    // For fixed timers
     startDate: {
       type: Date,
-      required: function() {
-        return this.type === "fixed";
-      }
+      required: true
     },
     endDate: {
       type: Date,
-      required: function() {
-        return this.type === "fixed";
-      }
-    },
-
-    // For evergreen timers (duration in seconds)
-    duration: {
-      type: Number,
-      required: function() {
-        return this.type === "evergreen";
-      },
-      min: 60, // Minimum 1 minute
-      max: 604800 // Maximum 7 days
-    },
-
-    // Reset behavior for evergreen timers
-    resetOnExpiry: {
-      type: Boolean,
-      default: true
+      required: true
     }
   },
 
-  // Appearance customization
   appearance: {
-    position: {
-      type: String,
-      enum: ["top", "bottom", "inline"],
-      default: "top"
-    },
     backgroundColor: {
       type: String,
-      default: "#ff6b6b"
-    },
-    textColor: {
-      type: String,
-      default: "#ffffff"
+      default: "#00ff00"
     },
     fontSize: {
       type: String,
       enum: ["small", "medium", "large"],
       default: "medium"
     },
-    text: {
-      prefix: {
-        type: String,
-        default: "Hurry! Offer ends in"
-      },
-      suffix: {
-        type: String,
-        default: ""
-      },
-      expiredMessage: {
-        type: String,
-        default: "Offer has expired"
-      }
-    },
-    urgencyThreshold: {
-      type: Number,
-      default: 3600 // Show urgency when less than 1 hour remains
-    },
-    urgencyColor: {
+    position: {
       type: String,
-      default: "#ff0000"
-    },
-    showDays: {
-      type: Boolean,
-      default: true
-    },
-    showHours: {
-      type: Boolean,
-      default: true
-    },
-    showMinutes: {
-      type: Boolean,
-      default: true
-    },
-    showSeconds: {
-      type: Boolean,
-      default: true
+      enum: ["top", "bottom"],
+      default: "top"
     }
   },
 
-  // Analytics data
-  analytics: {
-    impressions: {
-      type: Number,
-      default: 0
-    },
-    lastUpdated: {
-      type: Date,
-      default: Date.now
-    }
+  urgencyNotification: {
+    type: String,
+    enum: ["pulse", "flash", "shake", "none"],
+    default: "pulse"
   },
 
-  // Metadata
+  targeting: {
+    scope: {
+      type: String,
+      enum: ["all", "products"],
+      default: "all"
+    },
+    productIds: [{
+      type: String
+    }]
+  },
+
+  status: {
+    type: String,
+    enum: ["active", "expired", "paused"],
+    default: "active",
+    index: true
+  },
+
+  impressions: {
+    type: Number,
+    default: 0
+  },
+
   createdAt: {
     type: Date,
     default: Date.now
@@ -158,9 +88,11 @@ const timerSchema = new mongoose.Schema({
   }
 });
 
-// Indexes for performance
+timerSchema.pre("save", function(next) {
+  this.updatedAt = new Date();
+  next();
+});
+
 timerSchema.index({ shopDomain: 1, status: 1 });
-timerSchema.index({ shopDomain: 1, "targeting.scope": 1 });
-timerSchema.index({ "settings.startDate": 1, "settings.endDate": 1 });
 
 export default timerSchema;
